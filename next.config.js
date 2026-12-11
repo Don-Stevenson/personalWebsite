@@ -4,7 +4,7 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
-  transpilePackages: ["react-loader-spinner", "styled-components"],
+  transpilePackages: ["styled-components"],
 }
 
 export default nextConfig

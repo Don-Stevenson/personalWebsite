@@ -1,15 +1,21 @@
 import React from "react"
 import styles from "./Burger.module.css"
 
-const Burger = ({ open, setOpen }) => {
+const Burger = ({ open, setOpen, controls, ref }) => {
   return (
     <button
-      className={`${styles.burger} ${open ? styles.open : ""}`}
+      ref={ref}
+      type="button"
+      className={styles.burger}
+      aria-expanded={open}
+      aria-controls={controls}
+      aria-label="Menu"
       onClick={() => setOpen(!open)}
     >
-      <div className={styles.burgerLine} />
-      <div className={styles.burgerLine} />
-      <div className={styles.burgerLine} />
+      <span className={styles.bars} aria-hidden="true">
+        <span className={styles.bar} />
+        <span className={styles.bar} />
+      </span>
     </button>
   )
 }

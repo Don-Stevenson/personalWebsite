@@ -2,21 +2,37 @@ import React from "react"
 import Link from "next/link"
 import styles from "./Menu.module.css"
 
-const Menu = ({ open }) => {
+const links = [
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+]
+
+// trailingSlash is on, so "/about/" and "/about" are the same page.
+const normalize = path => (path ? path.replace(/\/+$/, "") || "/" : "/")
+
+const Menu = ({ id, open, pathname, onNavigate }) => {
+  const current = normalize(pathname)
+
   return (
-    <nav
-      className={`${styles.menu} ${open ? styles.menuOpen : styles.menuClosed}`}
+    <ul
+      id={id}
+      role="list"
+      className={`${styles.list} ${open ? styles.open : ""}`}
     >
-      <Link className={styles.link} href="/">
-        Home
-      </Link>
-      <Link className={styles.link} href="/about">
-        About
-      </Link>
-      <Link className={styles.link} href="/contact">
-        Contact
-      </Link>
-    </nav>
+      {links.map(({ href, label }) => (
+        <li key={href}>
+          <Link
+            className={styles.link}
+            href={href}
+            aria-current={current === href ? "page" : undefined}
+            onClick={onNavigate}
+          >
+            {label}
+          </Link>
+        </li>
+      ))}
+    </ul>
   )
 }
 

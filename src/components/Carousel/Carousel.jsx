@@ -1,5 +1,6 @@
 "use client"
 import React, { useState } from "react"
+import { LuArrowUpRight, LuPause, LuPlay } from "react-icons/lu"
 import styles from "./Carousel.module.css"
 
 const FTPPyschStatic = "/FTPsychStatic.webp"
@@ -22,8 +23,9 @@ const carouselItems = [
     subTitle: "An app that creates balanced teams for soccer",
     imgSrc: TeamCreatorStatic,
     gifSrc: TeamCreatorGif,
+    width: 276,
+    height: 425,
     link: "https://create-teams.vercel.app/login",
-    selected: false,
   },
   {
     id: 1,
@@ -31,8 +33,9 @@ const carouselItems = [
     subTitle: "I worked as a Front-End Dev for this site",
     imgSrc: FTPPyschStatic,
     gifSrc: FTPPyschGif,
+    width: 513,
+    height: 793,
     link: "https://www.ftpsych.ca/",
-    selected: false,
   },
   {
     id: 2,
@@ -41,8 +44,9 @@ const carouselItems = [
        Service & E-commerce Site.`,
     imgSrc: SebastianKnoxStatic,
     gifSrc: SebastianKnoxGif,
+    width: 501,
+    height: 790,
     link: "https://www.sebastianknox.com/",
-    selected: false,
   },
   {
     id: 3,
@@ -50,8 +54,9 @@ const carouselItems = [
     subTitle: "An app for managing work appointments ",
     imgSrc: schedulerStatic,
     gifSrc: schedulerGif,
+    width: 679,
+    height: 1006,
     link: "https://github.com/Don-Stevenson/scheduler",
-    selected: false,
   },
 
   {
@@ -60,8 +65,9 @@ const carouselItems = [
     subTitle: "A nudge-theory goal attainment app",
     imgSrc: nagMeStatic,
     gifSrc: nagMeGif,
+    width: 834,
+    height: 1294,
     link: "https://github.com/Don-Stevenson/nag-me",
-    selected: false,
   },
   {
     id: 5,
@@ -69,64 +75,86 @@ const carouselItems = [
     subTitle: "An app that returns weather results.",
     imgSrc: weatherAppStatic,
     gifSrc: weatherAppGif,
+    width: 693,
+    height: 970,
     link: "https://github.com/Don-Stevenson/weather-app",
-    selected: false,
   },
 ]
 
-function useCarousel(items) {
-  const [activeItems, setActiveItems] = useState(
-    items.map(item => ({ ...item, selected: false })),
-  )
-
-  const handleCardClick = id => {
-    setActiveItems(prevItems =>
-      prevItems.map(item =>
-        item.id === id
-          ? { ...item, selected: true }
-          : { ...item, selected: false },
-      ),
-    )
-  }
-
-  return { activeItems, handleCardClick }
+// One preview plays at a time; pressing the active one again stops it.
+function useCarousel() {
+  const [activeId, setActiveId] = useState(null)
+  const togglePreview = id =>
+    setActiveId(current => (current === id ? null : id))
+  return { activeId, togglePreview }
 }
 
 export default function Carousel() {
-  const { activeItems, handleCardClick } = useCarousel(carouselItems)
+  const { activeId, togglePreview } = useCarousel()
 
   return (
-    <div className={styles.carouselContainer}>
-      {activeItems.map(
-        ({ id, title, subTitle, imgSrc, gifSrc, link, selected }) => (
-          <div
-            key={id}
-            className={styles.card}
-            onClick={() => handleCardClick(id)}
-          >
-            <img
-              className={styles.cardImage}
-              src={selected ? gifSrc : imgSrc}
-              alt={title}
-            />
-            <div className={styles.cardContent}>
-              {selected && (
-                <div className={styles.fadeIn}>
-                  <p className={styles.cardSubtitle}>{subTitle}</p>
-                  <a
-                    className={styles.viewLink}
-                    href={link}
-                    target="_blank"
-                    rel="noopener noreferrer"
+    <section
+      className={`container ${styles.section}`}
+      aria-labelledby="projects-heading"
+    >
+      <h2 id="projects-heading" className="sr-only">
+        Projects
+      </h2>
+      <ul className={styles.grid} role="list">
+        {carouselItems.map(
+          ({ id, title, subTitle, imgSrc, gifSrc, width, height, link }) => {
+            const playing = activeId === id
+            const titleId = `project-${id}-title`
+            return (
+              <li key={id} className={styles.item}>
+                <article className={styles.card} aria-labelledby={titleId}>
+                  <button
+                    type="button"
+                    className={styles.media}
+                    aria-pressed={playing}
+                    aria-label={`Play animated preview of ${title}`}
+                    onClick={() => togglePreview(id)}
                   >
-                    View Site / Source Code
-                  </a>
-                </div>
-              )}
-            </div>
-          </div>
-        ),
-      )}
-    </div>
+                    <img
+                      className={styles.image}
+                      src={playing ? gifSrc : imgSrc}
+                      alt=""
+                      width={width}
+                      height={height}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span className={styles.badge} aria-hidden="true">
+                      {playing ? <LuPause /> : <LuPlay />}
+                    </span>
+                  </button>
+                  <div className={styles.body}>
+                    <h3 id={titleId} className={styles.title}>
+                      {title}
+                    </h3>
+                    <p className={styles.description}>{subTitle}</p>
+                    <a
+                      className={styles.link}
+                      href={link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      View Site / Source Code
+                      <span className="sr-only">
+                        {`: ${title} (opens in a new tab)`}
+                      </span>
+                      <LuArrowUpRight
+                        className={styles.linkIcon}
+                        aria-hidden="true"
+                      />
+                    </a>
+                  </div>
+                </article>
+              </li>
+            )
+          },
+        )}
+      </ul>
+    </section>
   )
 }
