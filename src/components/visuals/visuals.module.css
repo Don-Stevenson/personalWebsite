@@ -1,0 +1,1654 @@
+/* ==========================================================================
+   Figure frame
+   ========================================================================== */
+
+.figure {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+}
+
+/* Wide figures take a full row of the visuals grid. */
+.wide {
+  grid-column: 1 / -1;
+}
+
+.figureTitle {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.canvas {
+  padding: clamp(1.25rem, 4vw, 2.25rem);
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse 80% 70% at 50% 0%,
+      var(--color-accent-soft),
+      transparent 70%
+    ),
+    var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.caption {
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  color: var(--color-text-muted);
+}
+
+/* Shared surface for boxes inside a figure. */
+.step,
+.stage,
+.team,
+.checks {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ==========================================================================
+   Approval flow (Landseed)
+   ========================================================================== */
+
+.flow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: 0.75rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  counter-reset: none;
+}
+
+.step {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 0.375rem;
+  padding: 1.125rem;
+  border-radius: var(--radius-md);
+}
+
+.stepAccent {
+  border-color: color-mix(in oklab, var(--color-accent) 45%, var(--color-border));
+}
+
+.stepIcon {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-bottom: 0.375rem;
+  font-size: 1.125rem;
+  color: var(--color-accent);
+  background-color: var(--color-accent-soft);
+  border-radius: 50%;
+}
+
+.stepNumber {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.stepTitle {
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-text);
+}
+
+.stepBody {
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+/* ==========================================================================
+   Release pipeline (Landseed)
+   ========================================================================== */
+
+.stages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+  gap: 0.75rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.875rem 1rem;
+  border-radius: var(--radius-md);
+}
+
+.stageAccent {
+  border-color: color-mix(in oklab, var(--color-accent) 45%, var(--color-border));
+}
+
+.stageName {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.stageAccent .stageName {
+  color: var(--color-accent);
+}
+
+.stageNote {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+/* Arrows between stages when they sit in one row. */
+@media (width >= 48rem) {
+  .stage:not(:last-child)::after {
+    content: "→";
+    position: absolute;
+    top: 50%;
+    right: -0.6875rem;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 1.375rem;
+    height: 1.375rem;
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    background-color: var(--color-surface-2);
+    border-radius: 50%;
+    translate: 0 -50%;
+  }
+}
+
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.75rem 1rem;
+  margin-top: 0.75rem;
+  border-style: dashed;
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+
+.checksLabel {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.checkList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.checkDot {
+  width: 0.5rem;
+  height: 0.5rem;
+  background-color: var(--color-success);
+  border-radius: 50%;
+}
+
+/* ==========================================================================
+   Coverage meters (Landseed)
+   ========================================================================== */
+
+.meters {
+  display: grid;
+  gap: 1.25rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.meterRow {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr) 3.75rem;
+  gap: 1rem;
+  align-items: center;
+}
+
+.meterName {
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.meterTrack {
+  position: relative;
+  display: block;
+  height: 0.75rem;
+  background-color: var(--color-accent-soft);
+  border-radius: var(--radius-full);
+}
+
+.meterFill {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  background-color: var(--color-accent);
+  border-radius: var(--radius-full);
+}
+
+.meterStart {
+  position: absolute;
+  top: -0.25rem;
+  bottom: -0.25rem;
+  width: 2px;
+  background-color: var(--color-surface);
+  box-shadow: 0 0 0 1px var(--color-text-muted);
+  translate: -50% 0;
+}
+
+.meterValue {
+  font-weight: 650;
+  text-align: right;
+  color: var(--color-text);
+}
+
+.meterKey {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.meterKeyTick {
+  width: 2px;
+  height: 1rem;
+  background-color: var(--color-surface);
+  box-shadow: 0 0 0 1px var(--color-text-muted);
+}
+
+@media (width < 30rem) {
+  .meterRow {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 0.5rem;
+  }
+
+  .meterTrack {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+/* ==========================================================================
+   App screen illustrations (Manulife, Ford)
+   ========================================================================== */
+
+/* A miniature app screen: window, header, steps, panels, and buttons are
+   shared; each mock adds its own content styles. Container queries let it
+   reflow with the figure, not the viewport. */
+.app {
+  container-type: inline-size;
+}
+
+.appWindow {
+  max-width: 52rem;
+  margin-inline: auto;
+  overflow: hidden;
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+}
+
+.appChrome {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.25rem;
+  background-color: var(--color-surface-2);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.appDots {
+  position: absolute;
+  left: 0.875rem;
+  display: flex;
+  gap: 0.375rem;
+}
+
+.appDots span {
+  width: 0.625rem;
+  height: 0.625rem;
+  background-color: var(--color-border-strong);
+  border-radius: 50%;
+  opacity: 0.45;
+}
+
+.appUrl {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.125rem 1rem;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  background-color: var(--color-bg);
+  border-radius: var(--radius-full);
+}
+
+.appUrl svg {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.appHeader {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  padding: 0 1.25rem;
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.appBrand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-block: 0.875rem;
+  font-weight: 600;
+}
+
+.appLogo {
+  width: 1.25rem;
+  height: 1.25rem;
+  background: linear-gradient(
+    135deg,
+    var(--color-accent),
+    color-mix(in oklab, var(--color-accent) 35%, var(--color-surface))
+  );
+  border-radius: 0.375rem;
+}
+
+.appNav {
+  display: flex;
+  gap: 1.25rem;
+  align-self: stretch;
+  color: var(--color-text-muted);
+}
+
+.appNav > span {
+  display: flex;
+  align-items: center;
+}
+
+.appNavActive {
+  font-weight: 500;
+  color: var(--color-text);
+  box-shadow: inset 0 -2px var(--color-accent);
+}
+
+.appAvatar {
+  display: grid;
+  place-items: center;
+  width: 1.875rem;
+  height: 1.875rem;
+  margin-left: auto;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  background-color: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+}
+
+.appBody {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.5rem 1.25rem 1.25rem;
+}
+
+.appHeading {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.appCrumbs {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.appTitle {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.appSteps {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.appSteps > span:not(.appStepRule) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  white-space: nowrap;
+}
+
+.appStepNumber {
+  display: grid;
+  place-items: center;
+  width: 1.375rem;
+  height: 1.375rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 50%;
+}
+
+.appStepActive {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.appStepActive .appStepNumber {
+  color: var(--color-on-accent);
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.appStepRule {
+  flex: 1;
+  max-width: 4rem;
+  height: 1px;
+  background-color: var(--color-border-strong);
+  opacity: 0.5;
+}
+
+.bankGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.appPanel {
+  display: grid;
+  gap: 1rem;
+  padding: 1.125rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.bankField {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.appLabel {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.bankInput,
+.bankShip {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.375rem;
+  padding: 0.375rem 0.75rem;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.bankInput svg {
+  flex: none;
+  color: var(--color-text-muted);
+}
+
+.bankGrow {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.bankInput .bankGrow {
+  white-space: nowrap;
+}
+
+.appMuted {
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+
+.bankShip .appMuted {
+  font-size: var(--text-xs);
+}
+
+.appLink {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+.bankSegments {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.25rem;
+  padding: 0.25rem;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.bankSegments > span {
+  display: grid;
+  place-items: center;
+  height: 1.875rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+  border-radius: 0.375rem;
+}
+
+.bankSegments > .bankSegmentActive {
+  font-weight: 600;
+  color: var(--color-text);
+  background-color: var(--color-accent-soft);
+  box-shadow: inset 0 0 0 1px
+    color-mix(in oklab, var(--color-accent) 55%, transparent);
+}
+
+.bankSwatches {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+/* Swatches and the cheque are paper, so they stay light in dark mode. */
+.bankSwatch {
+  display: grid;
+  gap: 0.375rem;
+  padding: 0.375rem 0.375rem 0.3125rem;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  text-align: center;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.bankSwatch::before {
+  content: "";
+  height: 1.5rem;
+  background: repeating-linear-gradient(
+      135deg,
+      transparent 0 5px,
+      oklch(40% 0.03 var(--swatch-hue) / 0.07) 5px 6px
+    ),
+    var(--paper);
+  border: 1px solid oklch(80% 0.02 var(--swatch-hue));
+  border-radius: 0.25rem;
+}
+
+.swatchClassic {
+  --paper: oklch(96.5% 0.02 88);
+  --swatch-hue: 88;
+}
+
+.swatchSlate {
+  --paper: oklch(92% 0.025 245);
+  --swatch-hue: 245;
+}
+
+.swatchSage {
+  --paper: oklch(93% 0.03 150);
+  --swatch-hue: 150;
+}
+
+.bankSwatchActive {
+  font-weight: 600;
+  color: var(--color-text);
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 1px var(--color-accent);
+}
+
+.bankAside {
+  display: grid;
+  gap: 0.625rem;
+}
+
+.cheque {
+  --paper: oklch(96.5% 0.02 88);
+  --ink: oklch(30% 0.02 265);
+
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem 0.75rem;
+  font-size: 0.6875rem;
+  line-height: 1.35;
+  color: var(--ink);
+  background: repeating-linear-gradient(
+      135deg,
+      transparent 0 7px,
+      oklch(45% 0.04 88 / 0.06) 7px 8px
+    ),
+    var(--paper);
+  border: 1px solid oklch(82% 0.03 88);
+  border-radius: 0.375rem;
+  box-shadow: var(--shadow-md);
+}
+
+.chequeTop {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.chequeHolder {
+  display: grid;
+  color: oklch(45% 0.02 265);
+}
+
+.chequeName {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.chequeNumber {
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.chequeDate,
+.chequeRow {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.chequeDate {
+  justify-self: end;
+  width: 45%;
+  margin-top: -0.25rem;
+}
+
+.chequeLine {
+  flex: 1;
+  min-width: 1.5rem;
+  height: 1px;
+  margin-bottom: 0.2em;
+  background-color: oklch(30% 0.02 265 / 0.45);
+}
+
+.chequeSignature {
+  flex: 1.4;
+  margin-left: 0.75rem;
+}
+
+.chequeAmount {
+  display: flex;
+  align-items: center;
+  width: 4.5rem;
+  height: 1.375rem;
+  padding-left: 0.375rem;
+  background-color: oklch(100% 0 0 / 0.65);
+  border: 1px solid oklch(30% 0.02 265 / 0.35);
+  border-radius: 0.1875rem;
+}
+
+.chequeMicr {
+  padding-top: 0.125rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  color: oklch(30% 0.02 265 / 0.75);
+}
+
+.bankSummary {
+  display: grid;
+  gap: 0.375rem;
+  padding: 0.75rem 0.875rem;
+  font-size: var(--text-xs);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.bankSummary > span {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.appActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.625rem;
+  padding-top: 1.125rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.appButton,
+.appButtonGhost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  white-space: nowrap;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+}
+
+.appButton {
+  color: var(--color-on-accent);
+  background-color: var(--color-accent);
+}
+
+.appButtonGhost {
+  color: var(--color-text);
+  border: 1px solid var(--color-border-strong);
+}
+
+@container (width < 40rem) {
+  .appNav {
+    display: none;
+  }
+
+  .bankGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container (width < 26rem) {
+  .appBody {
+    padding-inline: 1rem;
+  }
+
+  .appStepRule {
+    display: none;
+  }
+
+  .appSteps {
+    flex-wrap: wrap;
+    gap: 0.5rem 0.875rem;
+  }
+
+  .bankBalance {
+    display: none;
+  }
+
+  /* Full-width buttons, primary on top, as on a phone. */
+  .appActions {
+    flex-direction: column-reverse;
+  }
+}
+
+/* Fleet scheduler (Ford) */
+
+.fleetWindow {
+  max-width: 60rem;
+}
+
+.appStepDone {
+  color: var(--color-text);
+}
+
+.appStepDone .appStepNumber {
+  color: var(--color-text);
+  background-color: var(--color-accent-soft);
+  border-color: color-mix(in oklab, var(--color-accent) 55%, transparent);
+}
+
+.appStepNumber svg {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.fleetGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.fleetAside {
+  display: grid;
+  gap: 1rem;
+}
+
+.fleetPanelHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: var(--text-xs);
+}
+
+.fleetDealer {
+  display: flex;
+  gap: 0.625rem;
+}
+
+.fleetPin {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-top: 0.125rem;
+  color: var(--color-accent);
+}
+
+.fleetDealerText {
+  display: grid;
+  gap: 0.0625rem;
+  min-width: 0;
+}
+
+.fleetDealerText .appMuted {
+  font-size: var(--text-xs);
+}
+
+.fleetStrong {
+  font-weight: 600;
+}
+
+.fleetList {
+  display: grid;
+  gap: 0.25rem;
+  margin-inline: -0.375rem;
+}
+
+.fleetListRow {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.375rem;
+  border-radius: var(--radius-sm);
+}
+
+.fleetListRow:has(.fleetCheckOn) {
+  background-color: var(--color-bg);
+}
+
+.fleetCheck {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 0.25rem;
+}
+
+.fleetCheckOn {
+  color: var(--color-on-accent);
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.fleetCheck svg {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.fleetMain {
+  gap: 0.875rem;
+}
+
+.fleetVehicle {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.875rem;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.fleetVehicleHead {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.fleetTruck {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--color-text-muted);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.fleetTruck svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.fleetCount {
+  margin-left: auto;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.fleetChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.fleetChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3125rem;
+  padding: 0.25rem 0.625rem 0.25rem 0.5rem;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-full);
+}
+
+.fleetChip svg {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.fleetChipOn {
+  font-weight: 600;
+  color: var(--color-text);
+  background-color: var(--color-accent-soft);
+  border-style: solid;
+  border-color: color-mix(in oklab, var(--color-accent) 55%, transparent);
+}
+
+.fleetSummary {
+  align-self: center;
+  margin-right: auto;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+@container (width < 46rem) {
+  .fleetGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container (width < 26rem) {
+  .fleetSummary {
+    order: 1;
+    margin-right: 0;
+    text-align: center;
+  }
+
+  .fleetVehicle {
+    padding: 0.75rem;
+  }
+
+  /* Only the chosen services, to keep the phone view short. */
+  .fleetChip:not(.fleetChipOn) {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Project scope (Forward Thinking)
+   ========================================================================== */
+
+.scope {
+  container-type: inline-size;
+  display: grid;
+  gap: 1.25rem;
+  max-width: 48rem;
+  margin-inline: auto;
+}
+
+.scopeRows {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.scopeRow {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr) auto minmax(0, 1.5fr);
+  gap: 0.5rem 1rem;
+  align-items: center;
+}
+
+.scopeArea {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.scopeFrom,
+.scopeTo {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  padding: 0.875rem 1rem;
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.scopeFrom {
+  color: var(--color-text-muted);
+  box-shadow: var(--shadow-sm);
+}
+
+.scopeTo {
+  font-weight: 500;
+  color: var(--color-text);
+  border-color: color-mix(in oklab, var(--color-accent) 45%, var(--color-border));
+  box-shadow: var(--shadow-md);
+}
+
+.scopeArrow {
+  width: 1.125rem;
+  height: 1.125rem;
+  color: var(--color-border-strong);
+}
+
+.scopeFooter {
+  padding-top: 1rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  text-align: center;
+  border-top: 1px dashed var(--color-border);
+}
+
+@container (width < 34rem) {
+  .scopeRows {
+    gap: 1.5rem;
+  }
+
+  .scopeRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .scopeArrow {
+    justify-self: center;
+    rotate: 90deg;
+  }
+}
+
+/* ==========================================================================
+   Bundle demo (Sebastian Knox)
+   ========================================================================== */
+
+.shop {
+  container-type: inline-size;
+}
+
+.shopLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 1rem;
+  align-items: start;
+  max-width: 56rem;
+  margin-inline: auto;
+}
+
+.shopPanel,
+.cart {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.shopEyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.product {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.productArt {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 5.5rem;
+  height: 4rem;
+  color: var(--color-text);
+  background-color: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.productArt svg {
+  width: 4.25rem;
+}
+
+.productText {
+  display: grid;
+  gap: 0.125rem;
+}
+
+.productName {
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-text);
+}
+
+.productPrice {
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+
+.optionGroup {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.optionLabel {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+  padding: 0.375rem 0.875rem 0.375rem 0.625rem;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-text-muted);
+  background: transparent;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  transition:
+    border-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
+}
+
+.option:hover {
+  color: var(--color-text);
+}
+
+.option[aria-pressed="true"] {
+  color: var(--color-text);
+  background-color: var(--color-accent-soft);
+  border-color: var(--color-accent);
+  box-shadow: inset 0 0 0 1px var(--color-accent);
+}
+
+.optionIcon {
+  width: 1.75rem;
+  color: var(--color-text);
+}
+
+.offer {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  cursor: pointer;
+  background-color: var(--color-accent-soft);
+  border: 1px solid color-mix(in oklab, var(--color-accent) 35%, transparent);
+  border-radius: var(--radius-sm);
+}
+
+.offer:has(input:disabled) {
+  cursor: default;
+}
+
+.offer input {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0.125rem 0 0;
+  accent-color: var(--color-accent);
+}
+
+.offerText {
+  display: grid;
+  gap: 0.125rem;
+  font-size: var(--text-sm);
+}
+
+.offerTitle {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.offerPrice {
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+
+.offerPrice strong {
+  color: var(--color-text);
+}
+
+.addButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  font-weight: 600;
+  color: var(--color-on-accent);
+  background-color: var(--color-accent);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-full);
+  transition: background-color var(--duration-fast) ease;
+}
+
+.addButton:hover:not(:disabled) {
+  background-color: var(--color-accent-hover);
+}
+
+.addButton:disabled {
+  cursor: default;
+  color: var(--color-text-muted);
+  background-color: var(--color-surface-2);
+  border-color: var(--color-border);
+}
+
+.cartTitle {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.cartCount {
+  font-size: var(--text-sm);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+
+.cartEmpty {
+  padding-block: 1.5rem;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  text-align: center;
+  border-block: 1px dashed var(--color-border);
+}
+
+.cartLines {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.cartGroup {
+  display: grid;
+  gap: 0.625rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.cartLine {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr) auto auto;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.cartThumb {
+  display: grid;
+  place-items: center;
+  height: 2rem;
+  color: var(--color-text);
+  background-color: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: 0.375rem;
+}
+
+.cartThumb svg {
+  width: 2.25rem;
+}
+
+.cartConnector {
+  justify-self: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--color-border-strong);
+}
+
+.cartItem {
+  display: grid;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.cartName {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--color-text);
+}
+
+.cartMeta {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.cartTag {
+  justify-self: start;
+  white-space: nowrap;
+  padding: 0.0625rem 0.5rem;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-text);
+  background-color: var(--color-accent-soft);
+  border: 1px solid color-mix(in oklab, var(--color-accent) 35%, transparent);
+  border-radius: var(--radius-full);
+}
+
+.cartPrice {
+  display: grid;
+  justify-items: end;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text);
+}
+
+.cartPrice s {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.cartRemove {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--color-text-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  transition:
+    border-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
+}
+
+.cartRemove:hover {
+  color: var(--color-text);
+  border-color: var(--color-border-strong);
+}
+
+.cartTotals {
+  display: grid;
+  gap: 0.375rem;
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.cartTotals > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.cartTotals dt {
+  color: var(--color-text-muted);
+}
+
+.cartTotals dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text);
+}
+
+.cartTotals .cartSavings {
+  color: var(--color-success);
+}
+
+.cartSubtotal {
+  padding-top: 0.375rem;
+  font-size: var(--text-base);
+  font-weight: 600;
+}
+
+.cartTotals .cartSubtotal dt {
+  color: var(--color-text);
+}
+
+/* The live region stays in the page, so it only shows once it has text. */
+.cartNotice {
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  color: var(--color-text);
+}
+
+.cartNotice:not(:empty) {
+  padding: 0.625rem 0.75rem;
+  background-color: var(--color-surface-2);
+  border-left: 3px solid var(--color-accent);
+  border-radius: 0.25rem;
+}
+
+.cartHint {
+  margin-top: -1rem;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+@container (width < 40rem) {
+  .shopLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container (width < 24rem) {
+  .shopPanel,
+  .cart {
+    padding: 1rem;
+  }
+
+  .cartLine {
+    grid-template-columns: 2.25rem minmax(0, 1fr) auto auto;
+    gap: 0.5rem;
+  }
+
+  .cartThumb svg {
+    width: 1.875rem;
+  }
+}
+
+/* ==========================================================================
+   Team draft demo (Team Balancer)
+   ========================================================================== */
+
+.demo {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.demoControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.demoLabel {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.segmented {
+  display: inline-flex;
+  padding: 0.25rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+}
+
+.segment {
+  min-width: 2.75rem;
+  min-height: 2.25rem;
+  padding-inline: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-full);
+  transition:
+    background-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
+}
+
+.segment:hover {
+  color: var(--color-text);
+}
+
+.segment[aria-pressed="true"] {
+  color: var(--color-on-accent);
+  background-color: var(--color-accent);
+}
+
+.redraft {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.125rem;
+  margin-left: auto;
+  font-weight: 600;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  transition: border-color var(--duration-fast) ease;
+}
+
+.redraft:hover {
+  border-color: var(--color-text-muted);
+}
+
+.teams {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 0.75rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.team {
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+  padding: 1rem;
+  border-radius: var(--radius-md);
+}
+
+.teamTitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: var(--text-base);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+}
+
+.teamTotal {
+  font-size: var(--text-xl);
+  font-weight: 650;
+  color: var(--color-accent);
+}
+
+.teamMix {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.players {
+  display: grid;
+  gap: 0.125rem;
+  padding: 0.625rem 0 0;
+  margin: 0.375rem 0 0;
+  list-style: none;
+  border-top: 1px solid var(--color-border);
+}
+
+.player {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--text-sm);
+  color: var(--color-text);
+}
+
+.playerRating {
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+
+@media (forced-colors: active) {
+  .meterFill,
+  .addButton:not(:disabled),
+  .option[aria-pressed="true"],
+  .appButton,
+  .appStepActive .appStepNumber,
+  .fleetCheckOn,
+  .bankSegments > .bankSegmentActive,
+  .segment[aria-pressed="true"] {
+    background-color: Highlight;
+  }
+}

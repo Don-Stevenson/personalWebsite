@@ -1,10 +1,13 @@
 import React from "react"
+import Link from "next/link"
 import { AiFillGithub, AiFillLinkedin } from "react-icons/ai"
 import { LuArrowUpRight } from "react-icons/lu"
 import Hero from "../components/Hero/Hero"
-const ProfilePic = "/LinkedInProfile.webp"
-const Resume = "/Don-Stevenson-FullStack-Resume.pdf"
+import { workPath } from "../content/caseStudies"
+import { about, links } from "../content/site"
 import styles from "./AboutPage.module.css"
+
+const ProfilePic = "/LinkedInProfile.webp"
 
 export default function AboutPage({ title }) {
   return (
@@ -22,59 +25,68 @@ export default function AboutPage({ title }) {
           />
         </div>
         <div className={styles.contentSection}>
-          <p className={`${styles.paragraph} ${styles.intro}`}>
-            Hi, I'm Don - passionate full-stack software developer, mentor, and
-            lifelong learner based in Toronto, Ontario. With expertise spanning
-            a wide array of technologies, including React, JavaScript,
-            TypeScript, Laravel, PHP, Node.js, GraphQL, and MongoDB, I
-            specialize in building scalable, high-performing web applications
-            that solve real-world problems.
-          </p>
-          <p className={styles.paragraph}>
-            Over the years, I've worked with notable clients like Ford and
-            Manulife, contributing to impactful projects such as fleet repair
-            management tools and fintech platforms. My journey has also taken me
-            through mentorship roles at Lighthouse Labs, where I helped aspiring
-            developers build their skills and launch successful careers in tech.
-          </p>
-          <p className={styles.paragraph}>
-            Beyond coding, I thrive on creativity and craftsmanship. Whether
-            it's playing guitar, DIY projects, or roasting coffee, I bring
-            curiosity and a multidisciplinary perspective to everything I do. My
-            diverse background in music, education, and web development fuels my
-            ability to think outside the box, fostering innovative solutions and
-            seamless user experiences.
-          </p>
-          <p className={styles.paragraph}>
-            When I'm not writing code, you'll find me practicing guitar, keeping
-            aquariums, or engaging in team sports. I'm always eager to connect
-            with like-minded individuals and organizations driven to make a
-            difference through technology. Let's create something incredible
-            together!
-          </p>
-          <p className={styles.paragraph}>
-            Here is my{" "}
+          <p className={`${styles.paragraph} ${styles.intro}`}>{about.intro}</p>
+          {about.paragraphs.map(paragraph => (
+            <p key={paragraph} className={styles.paragraph}>
+              {paragraph}
+            </p>
+          ))}
+
+          <section className={styles.block} aria-labelledby="experience">
+            <h2 id="experience" className={styles.blockTitle}>
+              Experience
+            </h2>
+            <ol className={styles.timeline}>
+              {about.experience.map(({ dates, role, org, slug }) => (
+                <li key={`${org}-${role}`} className={styles.timelineItem}>
+                  <span className={styles.timelineDates}>{dates}</span>
+                  <span className={styles.timelineRole}>
+                    {role}
+                    <span className={styles.timelineOrg}>
+                      {slug ? (
+                        <Link href={workPath(slug)}>{org}</Link>
+                      ) : (
+                        org
+                      )}
+                    </span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          <section className={styles.block} aria-labelledby="tools">
+            <h2 id="tools" className={styles.blockTitle}>
+              Tools I use most
+            </h2>
+            <ul className={styles.tools} role="list">
+              {about.tools.map(tool => (
+                <li key={tool} className={styles.tool}>
+                  {tool}
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <div className={styles.socialBlock}>
             <a
               className={styles.resumeLink}
-              href={Resume}
+              href={links.resume}
               target="_blank"
               rel="noopener noreferrer"
             >
-              resume
+              Résumé
               <span className="sr-only"> (PDF, opens in a new tab)</span>
               <LuArrowUpRight
                 className={styles.resumeIcon}
                 aria-hidden="true"
               />
             </a>
-          </p>
-          <div className={styles.socialBlock}>
-            <p className={styles.socialLabel}>You can also find me here: </p>
             <ul className={styles.socialLinksRow} role="list">
               <li>
                 <a
                   className={styles.iconLink}
-                  href="https://github.com/Don-Stevenson"
+                  href={links.github}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub (opens in a new tab)"
@@ -85,7 +97,7 @@ export default function AboutPage({ title }) {
               <li>
                 <a
                   className={styles.iconLink}
-                  href="https://www.linkedin.com/in/don-stevenson-5b31aa128/"
+                  href={links.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn (opens in a new tab)"

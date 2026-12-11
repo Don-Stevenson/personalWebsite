@@ -1,0 +1,33 @@
+.intro {
+  max-width: 40rem;
+  font-size: var(--text-xl);
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+.group + .group {
+  margin-top: clamp(3rem, 7vw, 4.5rem);
+}
+
+.groupTitle {
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.5rem;
+  font-size: var(--text-xl);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: clamp(1rem, 2.5vw, 1.75rem);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+}

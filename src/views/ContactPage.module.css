@@ -169,3 +169,16 @@
     border-style: dashed;
   }
 }
+
+/* With the services column: side by side on wide screens. */
+.withAside {
+  display: grid;
+  gap: clamp(2.5rem, 6vw, 4rem);
+  align-items: start;
+}
+
+@media (width >= 64rem) {
+  .withAside {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  }
+}
