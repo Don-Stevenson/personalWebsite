@@ -1,13 +1,11 @@
 import HomePage from "../views/HomePage"
+import { siteTitle } from "../content/site"
+
+export const metadata = {
+  title: { absolute: siteTitle },
+  alternates: { canonical: "/" },
+}
 
 export default function Home() {
-  const home = {
-    title: "Engineering Solutions.",
-    subTitle: "Continuously Improving.",
-    text: "Checkout my work below",
-  }
-
-  return (
-    <HomePage title={home.title} subTitle={home.subTitle} text={home.text} />
-  )
+  return <HomePage />
 }

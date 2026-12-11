@@ -12,7 +12,7 @@ const fields = {
   message: { id: "message", errorId: "message-error" },
 }
 
-const ContactPage = ({ title }) => {
+const ContactPage = ({ title, children }) => {
   const {
     handleInputChange,
     handleFormSubmit,
@@ -56,7 +56,10 @@ const ContactPage = ({ title }) => {
   return (
     <div className={styles.pageContainer}>
       <Hero title={title} />
-      <div className={`container ${styles.contentWrapper}`}>
+      <div
+        className={`container ${styles.contentWrapper} ${children ? styles.withAside : ""}`}
+      >
+        {children}
         <form className={styles.form} onSubmit={handleFormSubmit}>
           <div className={styles.formWrapper}>
             <label className={styles.label} htmlFor={fields.name.id}>

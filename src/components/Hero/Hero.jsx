@@ -13,7 +13,7 @@ function Accented({ children }) {
   )
 }
 
-export default function Hero({ title, subTitle, text }) {
+export default function Hero({ title, subTitle, text, children }) {
   return (
     <div className={`container ${styles.hero}`}>
       <h1 className={styles.title} data-testid="title">
@@ -30,6 +30,7 @@ export default function Hero({ title, subTitle, text }) {
           <LuArrowDown className={styles.leadIcon} aria-hidden="true" />
         </p>
       )}
+      {children && <div className={styles.extra}>{children}</div>}
     </div>
   )
 }
