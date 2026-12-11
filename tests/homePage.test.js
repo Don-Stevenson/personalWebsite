@@ -1,39 +1,60 @@
-import { render, screen } from "@testing-library/react"
+import { render, screen, within } from "@testing-library/react"
 import HomePage from "../src/views/HomePage"
+import { caseStudies } from "../src/content/caseStudies"
+import { links } from "../src/content/site"
 
 describe("HomePage", () => {
-    it("should render the home page", () => {
-        render(
-            <HomePage
-                title="Engineering Solutions."
-                subTitle="Continuously Improving."
-                text="Checkout my work below"
-            />,
-        )
-
-        const title = screen.getByTestId("title")
-        const subTitle = screen.getByTestId("subtitle1")
-        const text = screen.getByTestId("subtitle2")
-        expect(title).toBeInTheDocument()
-        expect(subTitle).toBeInTheDocument()
-        expect(text).toBeInTheDocument()
-    })
-
-    it("should render the page title as the only h1", () => {
-        render(<HomePage title="Engineering Solutions." />)
+    it("should render the new headline as the only h1", () => {
+        render(<HomePage />)
 
         // jsdom treats the accent <span> as a block and inserts a space in the
         // computed name; browsers do not, so assert on text content instead.
-        expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-            "Engineering Solutions.",
-        )
+        const headings = screen.getAllByRole("heading", { level: 1 })
+        expect(headings).toHaveLength(1)
+        expect(headings[0]).toHaveTextContent("Full-stack developer and tech lead.")
     })
 
-    it("should expose project previews as toggle buttons", () => {
-        render(<HomePage title="Engineering Solutions." />)
+    it("should link the hero actions to case studies, the résumé and contact", () => {
+        render(<HomePage />)
 
-        const previews = screen.getAllByRole("button", { name: /Play animated preview of/ })
-        expect(previews.length).toBeGreaterThan(0)
-        previews.forEach(button => expect(button).toHaveAttribute("aria-pressed", "false"))
+        expect(screen.getByRole("link", { name: "View case studies" })).toHaveAttribute("href", expect.stringMatching(/^\/work\/?$/))
+        const resume = screen.getByRole("link", { name: /Download résumé/ })
+        expect(resume).toHaveAttribute("href", links.resume)
+        expect(resume).toHaveAttribute("target", "_blank")
+        expect(screen.getByRole("link", { name: "Work with me" })).toHaveAttribute("href", expect.stringMatching(/^\/contact\/?$/))
+    })
+
+    it("should show the proof strip figures", () => {
+        render(<HomePage />)
+
+        const strip = screen.getByRole("region", { name: "Highlights" })
+        expect(within(strip).getByText("97.7%")).toBeInTheDocument()
+        expect(within(strip).getByText("+20%")).toBeInTheDocument()
+    })
+
+    it("should link every case study once", () => {
+        render(<HomePage />)
+
+        caseStudies.forEach(study => {
+            const link = screen.getByRole("link", { name: study.card.title })
+            // next/link adds the trailing slash only when trailingSlash is on (the real build).
+            expect(link).toHaveAttribute("href", expect.stringMatching(new RegExp(`^/work/${study.slug}/?$`)))
+        })
+    })
+
+    it("should no longer show the retired bootcamp projects", () => {
+        render(<HomePage />)
+
+        ;["The Weather App", "Nag-me", "Scheduler"].forEach(name => {
+            expect(screen.queryByRole("heading", { name })).not.toBeInTheDocument()
+        })
+    })
+
+    it("should offer paths for employers and freelance clients", () => {
+        render(<HomePage />)
+
+        expect(screen.getByRole("heading", { name: "Hiring?" })).toBeInTheDocument()
+        expect(screen.getByRole("heading", { name: "Need a site, store, or web app?" })).toBeInTheDocument()
+        expect(screen.getByRole("link", { name: /LinkedIn/ })).toHaveAttribute("href", links.linkedin)
     })
 })
