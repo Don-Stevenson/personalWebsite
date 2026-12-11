@@ -2,6 +2,7 @@ import { Geist, Geist_Mono } from "next/font/google"
 import "../../styles/globals.css"
 import Navbar from "../components/NavBar/NavBar"
 import Footer from "../components/Footer/Footer"
+import { siteDescription, siteTitle, siteUrl } from "../content/site"
 
 const geistSans = Geist({
   subsets: ["latin"],
@@ -16,8 +17,20 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata = {
-  title: "Don Stevenson -Software Developer",
-  description: "Don Stevenson - Software Developer",
+  metadataBase: new URL(siteUrl),
+  title: {
+    template: "%s | Don Stevenson",
+    default: siteTitle,
+  },
+  description: siteDescription,
+  openGraph: {
+    siteName: "Don Stevenson",
+    title: siteTitle,
+    description: siteDescription,
+    url: "/",
+    type: "website",
+    locale: "en_CA",
+  },
 }
 
 export const viewport = {
