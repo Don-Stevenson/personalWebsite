@@ -1,37 +1,71 @@
 .burger {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-around;
-  width: 2rem;
-  height: 2rem;
-  background: transparent;
-  border: none;
-  cursor: pointer;
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
   padding: 0;
-  z-index: 11;
-  position: fixed;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  transition:
+    background-color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease;
 }
 
-.burger:focus {
-  outline: none;
+.burger:hover {
+  background-color: var(--color-surface-2);
+  border-color: var(--color-border-strong);
 }
 
-.burgerLine {
-  width: 2rem;
-  height: 0.25rem;
-  background: var(--primary-dark);
-  border-radius: 10px;
-  transition: all 0.3s linear;
+.bars {
   position: relative;
-  transform-origin: 1px;
+  display: block;
+  width: 1.125rem;
+  height: 0.75rem;
 }
 
-.open .burgerLine {
-  opacity: 0;
+.bar {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: currentColor;
+  border-radius: 2px;
+  transition:
+    top var(--duration) var(--ease-out),
+    rotate var(--duration) var(--ease-out);
 }
 
-@media (min-width: 768px) {
+.bar:first-child {
+  top: 0.0625rem;
+}
+
+.bar:last-child {
+  top: 0.5625rem;
+}
+
+.burger[aria-expanded="true"] .bar {
+  top: 0.3125rem;
+}
+
+.burger[aria-expanded="true"] .bar:first-child {
+  rotate: 45deg;
+}
+
+.burger[aria-expanded="true"] .bar:last-child {
+  rotate: -45deg;
+}
+
+@media (width >= 48rem) {
   .burger {
     display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .bar {
+    forced-color-adjust: none;
+    background-color: CanvasText;
   }
 }

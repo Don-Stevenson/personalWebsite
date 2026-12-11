@@ -1,15 +1,16 @@
 "use client"
 import { useState, useEffect } from "react"
-import dynamic from "next/dynamic"
+import { LuCircleCheck, LuSend } from "react-icons/lu"
 import Hero from "../components/Hero/Hero"
 import Useform from "../UseForm"
 import styles from "./ContactPage.module.css"
 import { EmailError } from "../components/EmailError/EmailError"
 
-const Blocks = dynamic(
-  () => import("react-loader-spinner").then(mod => mod.Blocks),
-  { ssr: false },
-)
+const fields = {
+  name: { id: "full-name", errorId: "full-name-error" },
+  email: { id: "email", errorId: "email-error" },
+  message: { id: "message", errorId: "message-error" },
+}
 
 const ContactPage = ({ title }) => {
   const {
@@ -40,59 +41,57 @@ const ContactPage = ({ title }) => {
     }
   }, [formState.emailSent])
 
+  // Shared a11y wiring: link each control to its error and flag it invalid.
+  const fieldProps = name => ({
+    id: fields[name].id,
+    name,
+    className: styles.formInput,
+    value: formState[name],
+    onChange: handleInputChange,
+    required: true,
+    "aria-invalid": validationErrors[name] ? true : undefined,
+    "aria-describedby": fields[name].errorId,
+  })
+
   return (
     <div className={styles.pageContainer}>
       <Hero title={title} />
-      <div className={styles.contentWrapper}>
-        <form onSubmit={handleFormSubmit}>
+      <div className={`container ${styles.contentWrapper}`}>
+        <form className={styles.form} onSubmit={handleFormSubmit}>
           <div className={styles.formWrapper}>
-            <label className={styles.label} htmlFor="full-name">
+            <label className={styles.label} htmlFor={fields.name.id}>
               Name
             </label>
-            <input
-              className={styles.formInput}
-              id="full-name"
-              name="name"
-              type="text"
-              value={formState.name}
-              onChange={handleInputChange}
-              required
+            <input {...fieldProps("name")} type="text" autoComplete="name" />
+            <EmailError
+              id={fields.name.errorId}
+              errorMsg={validationErrors.name}
             />
           </div>
           <div className={styles.formWrapper}>
-            <label className={styles.label} htmlFor="email">
+            <label className={styles.label} htmlFor={fields.email.id}>
               Email
             </label>
-            <input
-              className={styles.formInput}
-              id="email"
-              name="email"
-              type="email"
-              value={formState.email}
-              onChange={handleInputChange}
-              required
+            <input {...fieldProps("email")} type="email" autoComplete="email" />
+            <EmailError
+              id={fields.email.errorId}
+              errorMsg={validationErrors.email}
             />
           </div>
           <div className={styles.formWrapper}>
-            <label className={styles.label} htmlFor="message">
+            <label className={styles.label} htmlFor={fields.message.id}>
               Message
             </label>
-            <input
-              className={styles.formInput}
-              id="message"
-              name="message"
-              rows="3"
-              value={formState.message}
-              onChange={handleInputChange}
-              required
+            <textarea
+              {...fieldProps("message")}
+              className={`${styles.formInput} ${styles.textarea}`}
+              rows={5}
             />
-            {validationErrors.message && (
-              <p className={styles.errorText}>
-                {validationErrors.message || ""}
-              </p>
-            )}
+            <EmailError
+              id={fields.message.errorId}
+              errorMsg={validationErrors.message}
+            />
           </div>
-          <EmailError errorMsg={validationErrors.message || ""} />
           <div className={styles.submittingWrapper}>
             <button
               className={styles.submitButton}
@@ -100,39 +99,28 @@ const ContactPage = ({ title }) => {
               disabled={formState.isDisabled}
             >
               Send
+              {isSending ? (
+                <span className={styles.spinner} aria-hidden="true" />
+              ) : (
+                <LuSend className={styles.buttonIcon} aria-hidden="true" />
+              )}
             </button>
-            {validationErrors.name && (
-              <p className={styles.errorText}>{validationErrors.name || ""}</p>
-            )}
-            {validationErrors.email && (
-              <p className={styles.errorText}>{validationErrors.email || ""}</p>
-            )}
-            {validationErrors.message && (
-              <p className={styles.errorText}>
-                {validationErrors.message || ""}
-              </p>
-            )}
-            {isSending && (
-              <div className={styles.loadingContainer}>
-                <Blocks
-                  height="35"
-                  width="35"
-                  color="#007bff"
-                  ariaLabel="blocks-loading"
-                  wrapperStyle={{}}
-                  wrapperClass="blocks-wrapper"
-                  visible={true}
-                />
+            <div className={styles.status} role="status">
+              {isSending && (
                 <p className={styles.textLightGrey}>
                   Please allow up to 5 seconds for the message to send
                 </p>
-              </div>
-            )}
-            {showSuccess && (
-              <div className={styles.successMessageContainer}>
-                <p className={styles.successMessage}>Message Sent!</p>
-              </div>
-            )}
+              )}
+              {showSuccess && (
+                <p className={styles.successMessage}>
+                  <LuCircleCheck
+                    className={styles.statusIcon}
+                    aria-hidden="true"
+                  />
+                  Message Sent!
+                </p>
+              )}
+            </div>
           </div>
         </form>
       </div>
