@@ -35,10 +35,7 @@ const Navbar = () => {
     <header className={styles.header}>
       <div className={`container ${styles.inner}`} ref={node}>
         <Link href="/" className={styles.brand} onClick={close}>
-          <span className={styles.mark} aria-hidden="true">
-            DS
-          </span>
-          <span className="sr-only">Don Stevenson, home</span>
+          Don Stevenson<span className="sr-only">, home</span>
         </Link>
         <nav aria-label="Main" className={styles.nav}>
           <Burger

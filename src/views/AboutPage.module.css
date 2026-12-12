@@ -31,7 +31,6 @@
   background-color: var(--color-surface-2);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
 }
 
 .contentSection {
@@ -49,10 +48,9 @@
 }
 
 .intro {
-  font-size: var(--text-xl);
-  font-weight: 500;
-  line-height: 1.6;
-  letter-spacing: -0.01em;
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  line-height: 1.5;
 }
 
 .resumeLink {
@@ -109,19 +107,12 @@
   border-radius: var(--radius-md);
   transition:
     color var(--duration-fast) ease,
-    border-color var(--duration-fast) ease,
-    translate var(--duration) var(--ease-out);
+    border-color var(--duration-fast) ease;
 }
 
 .iconLink:hover {
   color: var(--color-text);
   border-color: var(--color-border-strong);
-}
-
-@media (hover: hover) {
-  .iconLink:hover {
-    translate: 0 -2px;
-  }
 }
 
 /* Experience and tools */
@@ -133,9 +124,8 @@
 
 .blockTitle {
   margin-bottom: 1.25rem;
-  font-size: var(--text-xl);
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 1.875rem);
+  letter-spacing: -0.015em;
   color: var(--color-text);
 }
 
@@ -177,20 +167,22 @@
   color: var(--color-text-muted);
 }
 
+/* A plain line of text, separated by middots. */
 .tools {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.25rem 0.625rem;
   padding: 0;
   margin: 0;
+  font-size: var(--text-lg);
+  line-height: 1.6;
+  color: var(--color-text);
   list-style: none;
 }
 
-.tool {
-  padding: 0.25rem 0.75rem;
-  font-size: var(--text-sm);
-  color: var(--color-text);
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-full);
+.tool + .tool::before {
+  content: "·";
+  content: "·" / "";
+  margin-inline-end: 0.625rem;
+  color: var(--color-text-muted);
 }

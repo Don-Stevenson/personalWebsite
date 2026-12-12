@@ -28,7 +28,11 @@ const vehicles = [
     model: "2022 Transit 250",
     selected: ["Oil change", "Tire rotation", "Wiper blades"],
   },
-  { unit: "Unit 112", model: "2021 F-150", selected: ["New tires", "Oil change"] },
+  {
+    unit: "Unit 112",
+    model: "2021 F-150",
+    selected: ["New tires", "Oil change"],
+  },
   { unit: "Unit 118", model: "2019 Transit Custom", selected: ["Timing belt"] },
 ]
 
@@ -49,7 +53,7 @@ export default function FleetSchedulerMock() {
   return (
     <Figure
       title="Scheduling service for a fleet"
-      caption="An illustration, not a screenshot of Ford's app. The dealer, vehicles, and layout are made up."
+      caption="An illustration, not a screenshot of Ford's app."
       wide
     >
       <div className={styles.app} role="img" aria-label={description}>
@@ -81,7 +85,9 @@ export default function FleetSchedulerMock() {
 
           <div className={styles.appBody}>
             <div className={styles.appHeading}>
-              <span className={styles.appCrumbs}>Service / New appointment</span>
+              <span className={styles.appCrumbs}>
+                Service / New appointment
+              </span>
               <span className={styles.appTitle}>Schedule service</span>
             </div>
             <span className={styles.appSteps}>
@@ -116,7 +122,9 @@ export default function FleetSchedulerMock() {
                   <span className={styles.fleetDealer}>
                     <LuMapPin className={styles.fleetPin} />
                     <span className={styles.fleetDealerText}>
-                      <span className={styles.fleetStrong}>Riverside Motors</span>
+                      <span className={styles.fleetStrong}>
+                        Riverside Motors
+                      </span>
                       <span className={styles.appMuted}>
                         1200 Example Ave · 3.1 mi
                       </span>

@@ -1,19 +1,22 @@
-import { Geist, Geist_Mono } from "next/font/google"
+import { Hanken_Grotesk, Newsreader } from "next/font/google"
 import "../../styles/globals.css"
 import Navbar from "../components/NavBar/NavBar"
 import Footer from "../components/Footer/Footer"
 import { siteDescription, siteTitle, siteUrl } from "../content/site"
 
-const geistSans = Geist({
+const sans = Hanken_Grotesk({
   subsets: ["latin"],
-  variable: "--font-geist-sans",
+  variable: "--font-hanken",
   display: "swap",
 })
 
-const geistMono = Geist_Mono({
+// Headings. The optical-size axis keeps large titles crisp and small ones sturdy.
+const serif = Newsreader({
   subsets: ["latin"],
-  variable: "--font-geist-mono",
+  variable: "--font-newsreader",
   display: "swap",
+  style: ["normal"],
+  axes: ["opsz"],
 })
 
 export const metadata = {
@@ -35,15 +38,15 @@ export const metadata = {
 
 export const viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f9fafd" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0c11" },
+    { media: "(prefers-color-scheme: light)", color: "#faf7f3" },
+    { media: "(prefers-color-scheme: dark)", color: "#13100d" },
   ],
   colorScheme: "light dark",
 }
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
+    <html lang="en" className={`${sans.variable} ${serif.variable}`}>
       <body suppressHydrationWarning={true}>
         <a className="skip-link" href="#main-content">
           Skip to main content
