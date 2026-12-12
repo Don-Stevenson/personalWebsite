@@ -41,7 +41,6 @@ export default function HomePage() {
         aria-labelledby="selected-work"
       >
         <div className="section-header">
-          <p className="eyebrow">Case studies</p>
           <h2 id="selected-work" className="section-title">
             Selected work
           </h2>
@@ -66,17 +65,13 @@ export default function HomePage() {
 
       <section className="container section" aria-labelledby="how-i-work">
         <div className="section-header">
-          <p className="eyebrow">Approach</p>
           <h2 id="how-i-work" className="section-title">
             How I work
           </h2>
         </div>
         <ul className={styles.pillars} role="list">
-          {howIWork.map(({ title, body }, i) => (
+          {howIWork.map(({ title, body }) => (
             <li key={title} className={styles.pillar}>
-              <span className={styles.pillarNumber} aria-hidden="true">
-                {String(i + 1).padStart(2, "0")}
-              </span>
               <h3 className={styles.pillarTitle}>{title}</h3>
               <p className={styles.pillarBody}>{body}</p>
             </li>
@@ -86,7 +81,6 @@ export default function HomePage() {
 
       <section className="container section" aria-labelledby="work-with-me">
         <div className="section-header">
-          <p className="eyebrow">Get in touch</p>
           <h2 id="work-with-me" className="section-title">
             Work with me
           </h2>

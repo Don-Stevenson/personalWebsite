@@ -252,7 +252,9 @@ export default function BundleDemo() {
                         </button>
                       </div>
                       {child && (
-                        <div className={`${styles.cartLine} ${styles.cartChild}`}>
+                        <div
+                          className={`${styles.cartLine} ${styles.cartChild}`}
+                        >
                           <LuCornerDownRight
                             className={styles.cartConnector}
                             aria-hidden="true"
@@ -298,7 +300,9 @@ export default function BundleDemo() {
                 <div>
                   <dt>Bundle savings</dt>
                   <dd className={styles.cartSavings}>
-                    {savings > 0 ? `−${money.format(savings)}` : money.format(0)}
+                    {savings > 0
+                      ? `−${money.format(savings)}`
+                      : money.format(0)}
                   </dd>
                 </div>
                 <div className={styles.cartSubtotal}>

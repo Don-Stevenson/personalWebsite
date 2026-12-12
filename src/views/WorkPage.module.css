@@ -12,9 +12,8 @@
 .groupTitle {
   padding-bottom: 0.75rem;
   margin-bottom: 1.5rem;
-  font-size: var(--text-xl);
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 1.875rem);
+  letter-spacing: -0.015em;
   color: var(--color-text);
   border-bottom: 1px solid var(--color-border);
 }

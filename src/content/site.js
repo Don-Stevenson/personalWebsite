@@ -30,12 +30,13 @@ export const proofStats = [
   }, // LS-24
   {
     value: "97.7%",
-    label: "Frontend test coverage, up from just over 40%",
+    label:
+      "Landseed's frontend application test coverage, up from just over 40%",
     href: workPath("landseed-matchland"),
   }, // LS-03
   {
     value: "~50%",
-    label: "Lower hosting costs",
+    label: "Lowering Landseed's hosting costs",
     href: workPath("landseed-matchland"),
   }, // LS-11
   {

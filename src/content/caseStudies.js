@@ -22,7 +22,7 @@ export const caseStudies = [
       line: "Leading a team of about 14 developers, with no project manager, on a non-profit housing platform.",
       tags: ["Tech leadership", "Full-stack", "CI/CD"],
     },
-    cover: { type: "pipeline" },
+    cover: { src: "/covers/landseed-matchland" },
     title: "Leading a 14-developer team from roadmap to release",
     // LS-03, LS-11
     oneLiner:
@@ -107,7 +107,9 @@ export const caseStudies = [
       line: "Building UI and improving tests for the scheduler Ford fleet customers use in the US and Europe.",
       tags: ["Enterprise", "React", "Testing"],
     },
-    cover: { type: "schedule" },
+    // Don 12/11: the cover is Ford's public Ford Pro Service page. The case
+    // study's own figure stays an unbranded illustration.
+    cover: { src: "/covers/ford-fleet-scheduler" },
     title: "A fleet maintenance scheduler for Ford",
     // TS-FORD-01, Don 12/10
     oneLiner:
@@ -175,7 +177,7 @@ export const caseStudies = [
     },
     // The store's look has changed since the old capture, so show the
     // bundle instead of a screenshot.
-    cover: { type: "bundle" },
+    cover: { src: "/covers/sebastian-knox-woodwinds" },
     title: "From Wix to Shopify: +20% online sales for a woodwind workshop",
     // SK, SK-01, SK-02
     oneLiner:
@@ -240,7 +242,9 @@ export const caseStudies = [
       line: "Building order cheques and new UX features for Manulife Bank's online banking app.",
       tags: ["Fintech", "React", "TypeScript", "Testing"],
     },
-    cover: { type: "banking" },
+    // Don 12/11: the cover is Manulife's public homepage. The case study's
+    // own figure stays an unbranded illustration.
+    cover: { src: "/covers/manulife-online-banking" },
     title: "New features for Manulife Bank's online banking",
     // TS-MANU-01, TS-MANU-02
     oneLiner:
@@ -302,7 +306,7 @@ export const caseStudies = [
     },
     // The old GIF showed a login and real players, so no screenshot until
     // there's a fresh recording with made-up players.
-    cover: { type: "teams" },
+    cover: { src: "/covers/loons-team-balancer" },
     title: "Fair teams every week, for 200+ players",
     // TEAMS-01, TEAMS-02, Don 12/10
     oneLiner:
@@ -382,8 +386,9 @@ export const caseStudies = [
       line: "Redesigning a therapy clinic's website for a cleaner, mobile-friendly experience.",
       tags: ["Client work", "Web design", "SEO"],
     },
-    // The clinic's site has changed since 2021, so no screenshot.
-    cover: { type: "responsive" },
+    // Don 12/11: the cover shows the clinic's current site, which has changed
+    // since 2021. The copy still doesn't claim the current version.
+    cover: { src: "/covers/forward-thinking-psychology" },
     title: "A cleaner, mobile-friendly site for a therapy clinic",
     // FT-01, FT-03, FT-04
     oneLiner:

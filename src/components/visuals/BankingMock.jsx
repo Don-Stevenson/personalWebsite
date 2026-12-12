@@ -20,7 +20,7 @@ export default function BankingMock() {
   return (
     <Figure
       title="Ordering cheques online"
-      caption="An illustration, not a screenshot of Manulife's app. The layout, names, and numbers are made up."
+      caption="An illustration, not a screenshot of Manulife's app."
       wide
     >
       <div className={styles.app} role="img" aria-label={description}>
@@ -78,7 +78,9 @@ export default function BankingMock() {
                   <span className={styles.appLabel}>Account</span>
                   <span className={styles.bankInput}>
                     <span className={styles.bankGrow}>Chequing ••• 4821</span>
-                    <span className={`${styles.appMuted} ${styles.bankBalance}`}>
+                    <span
+                      className={`${styles.appMuted} ${styles.bankBalance}`}
+                    >
                       $2,340.18
                     </span>
                     <LuChevronDown aria-hidden="true" />
@@ -116,7 +118,9 @@ export default function BankingMock() {
                 </span>
 
                 <span className={styles.bankField}>
-                  <span className={styles.appLabel}>Start at cheque number</span>
+                  <span className={styles.appLabel}>
+                    Start at cheque number
+                  </span>
                   <span className={styles.bankInput}>101</span>
                 </span>
 
