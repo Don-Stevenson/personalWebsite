@@ -19,7 +19,7 @@ export const caseStudies = [
     featured: true,
     card: {
       title: "Landseed · MatchLand",
-      line: "Leading a team of about 14 developers, with no project manager, on a non-profit housing platform.",
+      line: "Leading a team of about 14 software engineers, 2 QA engineers, with no project manager, on a non-profit housing platform.",
       tags: ["Tech leadership", "Full-stack", "CI/CD"],
     },
     cover: { src: "/covers/landseed-matchland" },
@@ -33,7 +33,7 @@ export const caseStudies = [
       {
         label: "Team",
         value:
-          "About 14 developers with no project manager. I report to the CEO and director.",
+          "14 software engineers, 2 QA engineers, and no project manager. I report to the CEO and director.",
       },
       {
         label: "Stack",
@@ -44,7 +44,7 @@ export const caseStudies = [
     link: { href: "https://matchland.org/en", label: "Visit matchland.org" },
     challenge: [
       "Landseed is a Canadian non-profit building MatchLand, a platform that matches landowners with people looking for land to live on or build small homes on.",
-      "With about 14 developers and no project manager, someone had to turn leadership's goals into a plan, keep two-week sprints moving, and keep quality up as the team grew.",
+      "With about 14 software engineers, 2 QA engineer's and no project manager, someone had to turn leadership's goals into a plan, keep two-week sprints moving, and keep quality up as the team grew.",
     ],
     // LS-23, LS-24, LS-01, LS-02, LS-04
     role: "I plan the roadmap with the CEO and director, hire the team, write and estimate the tickets, review pull requests, and own CI/CD and releases. I still build features myself.",
@@ -116,7 +116,10 @@ export const caseStudies = [
       "Through TribalScale, I built React features and improved testing on the tool Ford's fleet customers use to schedule vehicle maintenance in the US and Europe.",
     details: [
       { label: "Client", value: "Ford Motor Company, through TribalScale" },
-      { label: "Role", value: "Full Stack Agile Software Engineer (TribalScale)" },
+      {
+        label: "Role",
+        value: "Full Stack Agile Software Engineer (TribalScale)",
+      },
       { label: "Dates", value: "Jul 2023 – Apr 2024" },
       { label: "Team", value: "5" }, // Don 12/10
       {
@@ -193,7 +196,10 @@ export const caseStudies = [
           "Shopify, Liquid, JavaScript, HTML, CSS, GitHub Actions, Playwright",
       },
     ],
-    link: { href: "https://www.sebastianknox.com/", label: "Visit sebastianknox.com" },
+    link: {
+      href: "https://www.sebastianknox.com/",
+      label: "Visit sebastianknox.com",
+    },
     // SK blurb, SK-01, SK-02
     challenge: [
       "Sebastian Knox is a Toronto woodwind workshop that does custom mouthpiece work, refacing, and repairs, and sells online. The store was on Wix, and customers buying a mouthpiece weren't easily finding the workshop's custom services.",
@@ -251,7 +257,10 @@ export const caseStudies = [
       "Through TribalScale, I built the order cheques feature and worked on the rollout of a new UX in Manulife Bank's online banking app, on a 15-person team.",
     details: [
       { label: "Client", value: "Manulife Bank (Canada), through TribalScale" },
-      { label: "Role", value: "Full Stack Agile Software Engineer (TribalScale)" },
+      {
+        label: "Role",
+        value: "Full Stack Agile Software Engineer (TribalScale)",
+      },
       { label: "Dates", value: "Apr 2024 – Aug 2024" },
       { label: "Team", value: "15" },
       {

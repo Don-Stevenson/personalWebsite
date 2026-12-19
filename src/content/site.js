@@ -19,7 +19,7 @@ export const siteDescription =
 export const hero = {
   title: "Full-stack developer and tech lead.",
   subTitle: "I build reliable web products, and the teams that ship them.",
-  lead: "6+ years in React, TypeScript, and Node.js. I lead a team of about 14 developers at Landseed, and before that I shipped for Ford and Manulife at TribalScale.",
+  lead: "6+ years in React, TypeScript, and Node.js. I lead a team of 14 software engineers and 2 QA engineers at Landseed, and before that I shipped for Ford and Manulife at TribalScale.",
 }
 
 export const proofStats = [
